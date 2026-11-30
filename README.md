@@ -1,166 +1,144 @@
 # 32-bit ALU RTL-to-GDSII Implementation
 
-A digital design and physical-design implementation of a 32-bit Arithmetic Logic Unit (ALU), carried through the RTL-to-GDSII flow using Cadence EDA tools, including synthesis and physical implementation in Cadence Innovus.
+> **Physical design implementation of a 32-bit ALU using Cadence EDA tools, with implementation evidence from floorplanning through routing, extraction, physical checks, and GDSII output.**
 
-> **Project status:** Physical implementation artifacts and GDSII output are available. Reported checks include zero DRC violations and clean connectivity reports. Timing values below are identified by report stage.
+## Project Overview
 
-## Overview
-
-This project explores the implementation of a 32-bit ALU from RTL through physical design. The flow covers synthesis, floorplanning, I/O pin placement, power planning, placement optimization, clock-tree synthesis, routing, parasitic extraction, timing analysis, physical verification, and GDSII generation.
+This project documents the physical implementation of the `alu32_top` design through an RTL-to-GDSII workflow. The implementation stages covered in the available project artifacts include floorplanning, I/O pin placement, power planning, placement and optimization, clock-tree synthesis (CTS), routing, parasitic extraction, timing analysis, physical verification, and GDSII generation.
 
 ## RTL-to-GDSII Flow
 
 ```mermaid
 flowchart TD
- A[RTL Design] --> B[Logic Synthesis and Mapping]
- B --> C[Floorplanning]
- C --> D[I/O Pin Placement]
- D --> E[Power Planning]
- E --> F[Placement and Optimization]
- F --> G[Clock Tree Synthesis]
- G --> H[Routing]
- H --> I[Parasitic Extraction]
- I --> J[Post-Route Timing Analysis]
- J --> K[Physical Verification: DRC and Connectivity]
- K --> L[GDSII Generation]
+    A[RTL] --> B[Logic Synthesis and Mapping]
+    B --> C[Floorplanning]
+    C --> D[I/O Pin Placement]
+    D --> E[Power Planning]
+    E --> F[Placement and Optimization]
+    F --> G[Clock Tree Synthesis]
+    G --> H[Routing]
+    H --> I[Parasitic Extraction]
+    I --> J[Post-Route Timing Analysis]
+    J --> K[Physical Checks: DRC and Connectivity]
+    K --> L[GDSII Generation]
 ```
 
-## Physical Design Stages
+## Physical Design Implementation
 
 ### 1. Floorplanning
 
 Defined the core and floorplan region and established the standard-cell row structure.
 
-![Floorplanning](images/Floorplanning.png)
+![Floorplanning](./Floorplanning.png)
 
 ### 2. I/O Pin Placement
 
 Placed the design's I/O pins around the core boundary to establish the physical interface locations.
 
-![I/O Pin Placement](images/IO_Pin_Placement.png)
+![I/O Pin Placement](./IO%20Pin%20Placement.png)
 
 ### 3. Power Planning
 
-Established power and ground connectivity for the physical design. Power connectivity was checked using the submitted Innovus connectivity report.
+Established power and ground connectivity for the physical design and reviewed the connectivity results.
 
-![Power and Ground Connections](images/Power_Ground_Logical_Connections.png)
+![Power and Ground Connections](./Power%20%20Ground%20Logical%20Connections.png)
 
 ### 4. Placement and Optimization
 
 Placed standard cells within the core and performed placement optimization.
 
-![Placement Optimization](images/place_opt_design.png)
+<!-- Upload place_opt_design.png to the repository root before uncommenting. -->
+<!-- ![Placement Optimization](./place_opt_design.png) -->
 
 ### 5. Placement View
 
 Physical placement view from the implementation flow.
 
-![Placement](images/Placement.png)
+![Placement](./Placement.png)
 
-### 6. Clock Tree Synthesis
+### 6. Clock Tree Synthesis (CTS)
 
-Clock-tree synthesis stage artifacts are included in the repository. Add a CTS screenshot here if available:
+Clock-tree synthesis was performed as part of the implementation flow. CTS and CTS-optimization timing reports/checkpoints are included among the project artifacts.
 
-<!-- ![CTS](images/CTS.png) -->
+<!-- Add a CTS screenshot here if available. -->
 
-### 7. Routing and Post-Route Implementation
+### 7. Routing
 
-The design was routed and post-route implementation artifacts were generated. Add a routing screenshot here if available:
+Routing was completed and routed-design artifacts were generated. The project includes post-route netlist, DEF, SDF, and SPEF outputs.
 
-<!-- ![Routing](images/Routing.png) -->
+<!-- Add a routing screenshot here if available. -->
 
 ### 8. Parasitic Extraction and Timing Analysis
 
-Post-route parasitic extraction was performed and setup/hold timing reports were generated. The RC annotation reports indicate 99.81% annotation for the reported nets.
+Parasitic extraction and post-route setup/hold analyses were performed. RC annotation reports show **99.81% annotation** for the reported setup and hold contexts.
 
-## Results
+## Implementation Results
 
-| Metric / Check | Result | Report context |
+| Metric | Result | Source / context |
 |---|---:|---|
 | Design | `alu32_top` | Implementation reports |
 | Standard-cell instances | 1,292 | `design_check.rpt` |
+| Standard-cell area | 7,490.61 µm² | `design_check.rpt` |
 | Placement density | 69.93% | `design_check.rpt` |
 | Primary I/O ports | 108 | `design_check.rpt` |
 | Input ports | 71 | `design_check.rpt` |
 | Output ports | 37 | `design_check.rpt` |
-| Setup slack | +1.343 ns | `routed_setup_detailed.rpt` |
-| Setup slack (optimized routed) | +0.805 ns | `optimizedRouted_setup_detailed.rpt` |
-| Hold slack (optimized routed) | +0.789 ns | `optimizedRouted_hold_detailed.rpt` |
+| Routed setup slack | +1.343 ns | Routed setup report |
+| Optimized-routed setup slack | +0.805 ns | Optimized-routed setup report |
+| Optimized-routed hold slack | +0.789 ns | Optimized-routed hold report |
 | DRC violations | 0 | `drc.rpt` |
-| Connectivity | No problems or warnings reported | `connectivity.rpt` |
-| Power connectivity | No problems or warnings reported | `power_connectivity.rpt` |
-| RC annotation | 99.81% | `rc_annotation_setup.rpt`, `rc_annotation_hold.rpt` |
+| Connectivity report | No problems or warnings reported | `connectivity.rpt` |
+| Power connectivity report | No problems or warnings reported | `power_connectivity.rpt` |
+| RC annotation | 99.81% | RC annotation reports |
 | GDSII output | `alu32_top.gds` | Generated artifact |
 
-> **Timing note:** Timing values are from distinct report stages and are not interchangeable. The +1.343 ns value is from the routed timing report, while +0.805 ns is from the optimized-routed setup report. The +0.789 ns hold value is from the optimized-routed hold report. Consult the original reports for the full analysis context and constraints.
->
-> **Extraction note:** The RC annotation reports show 99.81% annotated nets, not 100%.
->
-> **Area note:** Area values should be added only after confirming the appropriate final-stage area report and its units/context.
+**Timing context:** The +1.343 ns routed setup slack and +0.805 ns optimized-routed setup slack are from different report stages and should not be treated as the same result. The +0.789 ns hold slack is from the optimized-routed hold report. Refer to the detailed reports for constraints and analysis context.
 
-## Repository Structure
+**Physical-check context:** The DRC report records zero violations. Connectivity and power-connectivity reports indicate no problems or warnings. The design-check report also contains warnings, including a floating instance terminal, tie-high connectivity warning, high-fanout nets, and other implementation checks; these are not represented by the zero-violation DRC result and should be reviewed independently.
 
-```text
-.
-├── rtl/                         # RTL sources (add files here)
-├── constraints/                  # SDC and MMMC constraints
-├── scripts/                     # Genus / Innovus Tcl scripts (add scripts here)
-├── reports/
-│   ├── timing/                  # Setup, hold, and detailed timing reports
-│   ├── physical/                 # DRC, connectivity, power connectivity, design checks
-│   └── extraction/               # RC annotation reports
-├── checkpoints/                  # Innovus checkpoints (optional; large files)
-├── images/                       # README screenshots
-├── outputs/                      # Netlists, DEF, SPEF, SDF, GDSII
-└── README.md
-```
+**Extraction context:** RC annotation was reported as 99.81%, not 100%.
 
 ## Key Files
 
 | File | Description |
 |---|---|
-| `alu32_top_mapped.v` | Mapped netlist |
+| `alu32_top_mapped.v` | Technology-mapped netlist |
 | `alu32_top_mapped.sdc` | Mapped design constraints |
 | `alu32_top_postroute.v` | Post-route netlist |
-| `alu32_top_postroute.def` | Post-route physical design information |
-| `alu32_top_postroute.spef` | Extracted parasitic information |
+| `alu32_top_postroute.def` | Post-route physical design data |
+| `alu32_top_postroute.spef` | Extracted parasitic data |
 | `alu32_top_postroute.sdf` | Delay annotation data |
 | `alu32_top_postroute_setup.sdc` | Post-route setup constraints |
 | `alu32_top_postroute_hold.sdc` | Post-route hold constraints |
-| `mmmc.tcl` | Multi-mode/multi-corner setup configuration |
-| `alu32_top.gds` | GDSII output |
+| `mmmc.tcl` | Multi-mode, multi-corner setup configuration |
+| `alu32_top.gds` | GDSII layout output |
 
-## Reports
+## Report Categories
 
-The repository contains reports related to:
-
-- Placement checks and design statistics
-- Setup and hold timing
-- Detailed timing paths
-- RC annotation
-- DRC
-- Signal connectivity
-- Power and ground connectivity
-- Area
+- **Timing:** setup, hold, detailed timing paths, CTS and post-route optimization reports
+- **Physical verification:** DRC and design-check reports
+- **Connectivity:** signal connectivity and power connectivity reports
+- **Extraction:** RC annotation reports
+- **Area:** area report and design statistics
 
 ## Tools
 
-- Cadence Genus — logic synthesis (include only if used for this ALU32 flow)
-- Cadence Innovus Implementation System — physical implementation
-- SystemVerilog / Verilog — RTL (specify the exact language used in the design)
+- Cadence Innovus Implementation System — physical design implementation
+- Cadence Genus — synthesis, if used in the documented synthesis stage
+- Verilog / SystemVerilog — RTL description (specify the exact RTL language/version used)
 
 ## Learning Outcomes
 
 - Understanding the RTL-to-GDSII implementation sequence
-- Working with floorplanning and I/O pin placement
-- Understanding power and ground connectivity
-- Exploring placement and placement optimization
-- Learning clock-tree synthesis and routing stages
-- Reviewing setup and hold timing reports
-- Working with extracted parasitics and RC annotation
-- Performing physical checks and reviewing DRC/connectivity reports
-- Generating and handling GDSII output
+- Floorplanning and I/O pin placement
+- Power and ground connectivity
+- Placement and placement optimization
+- Clock-tree synthesis
+- Routing and parasitic extraction
+- Setup and hold timing analysis
+- DRC and connectivity report review
+- GDSII generation and output handling
 
 ## Disclaimer
 
-This is an educational implementation. The provided reports and artifacts reflect the configuration and analysis performed in the project environment. They should not be interpreted as foundry sign-off unless the required sign-off processes, technology files, and checks have been completed.
+This is an educational implementation. The included reports and artifacts document the project configuration and analyses performed. They should not be interpreted as foundry sign-off unless the required sign-off procedures, technology files, and checks have been completed.
